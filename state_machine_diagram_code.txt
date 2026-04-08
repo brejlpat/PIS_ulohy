@@ -1,0 +1,17 @@
+@startuml
+[*] --> OFFLINE : Inicializace systému
+
+OFFLINE --> ONLINE : Navázání spojení (OPC UA OK)
+
+ONLINE --> OFFLINE : Ztráta komunikace
+ONLINE --> CHYBA : Detekce poruchy
+ONLINE --> UDRZBA : Zahájení údržby
+
+CHYBA --> ONLINE : Reset / Obnovení provozu
+CHYBA --> UDRZBA : Servisní zásah
+
+UDRZBA --> OFFLINE : Ukončení údržby
+UDRZBA --> ONLINE : Test OK
+
+OFFLINE --> [*] : Odstranění zařízení ze systému
+@enduml

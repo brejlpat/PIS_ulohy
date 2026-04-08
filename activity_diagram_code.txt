@@ -1,0 +1,30 @@
+@startuml
+|Admin|
+start
+:Vyplní údaje o zařízení;
+:Klikne na "Vytvořit zařízení";
+
+|Backend|
+:Validace vstupních dat;
+
+if (Data validní?) then (ano)
+
+    :Ulož zařízení do DB;
+
+    fork
+        :Synchronizace s KEPServerEX;
+        if (Synchronizace OK?) then (ano)
+            :Nastav stav ONLINE;
+        else (ne)
+            :Nastav stav CHYBA;
+        endif
+    fork again
+        :Zapiš auditní záznam;
+    end fork
+
+else (ne)
+    :Vrať chybu validace;
+endif
+
+stop
+@enduml

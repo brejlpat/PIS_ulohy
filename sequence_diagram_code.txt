@@ -1,0 +1,41 @@
+@startuml
+actor User
+participant "Web Client" as Web
+participant "FastAPI Backend" as API
+participant "JWT Validator" as JWT
+participant "KEPServerEX" as Kep
+participant "OPC UA Server" as OPC
+
+User -> Web : Kliknutí na robota
+Web -> API : GET /robots/{id}/status\nAuthorization: Bearer JWT
+activate API
+
+API -> JWT : Ověř platnost tokenu
+activate JWT
+JWT -->> API : Výsledek validace
+deactivate JWT
+
+alt Token je platný
+
+    API -> Kep : Požadavek na stav zařízení
+    activate Kep
+
+    Kep -> OPC : OPC UA Read (nodeId)
+    activate OPC
+    OPC -->> Kep : Aktuální stav
+    deactivate OPC
+
+    Kep -->> API : Stav robota
+    deactivate Kep
+
+    API -->> Web : 200 OK + stav zařízení
+
+else Token není platný
+
+    API -->> Web : 401 Unauthorized
+
+end
+
+deactivate API
+Web -->> User : Zobrazení výsledku
+@enduml

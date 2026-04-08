@@ -1,0 +1,24 @@
+@startuml
+[*] --> Necinny
+
+Necinny --> JedeNahoru : vybrano patro [cil > aktualni]
+Necinny --> JedeDolu : vybrano patro [cil < aktualni]
+Necinny --> Nouzovy : nouzove tlacitko
+Necinny --> [*] : vypnuti systemu
+
+JedeNahoru --> OteviraniDveri : dosazeno patro
+JedeDolu --> OteviraniDveri : dosazeno patro
+
+OteviraniDveri : entry / otevri dvere
+OteviraniDveri --> ZaviraniDveri : timeout
+
+ZaviraniDveri : entry / zavri dvere
+ZaviraniDveri --> Necinny
+
+JedeNahoru --> Nouzovy : nouzove tlacitko
+JedeDolu --> Nouzovy : nouzove tlacitko
+
+Nouzovy : entry / zastav vytah
+Nouzovy --> Necinny : reset
+
+@enduml

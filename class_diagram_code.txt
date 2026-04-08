@@ -1,0 +1,77 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+' ===== VÝČTOVÉ TYPY =====
+
+enum StavZarizeni {
+  ONLINE
+  OFFLINE
+  CHYBA
+  UDRZBA
+}
+
+enum TypOpravneni {
+  ZOBRAZIT_ZARIZENI
+  VYTVORIT_ZARIZENI
+  UPRAVIT_ZARIZENI
+  SMAZAT_ZARIZENI
+  SPRAVOVAT_UZIVATELE
+}
+
+' ===== HLAVNÍ TŘÍDY =====
+
+class User {
+  -userId: int
+  +username: String
+  -email: String
+  -role: String
+  -registryDate: DateTime
+  --
+  +prihlasitSe()
+  +odhlasitSe()
+}
+
+class Role {
+  -roleId: int
+  -nazev: String
+}
+
+class Opravneni {
+  -opravneniId: int
+  -typ: TypOpravneni
+  --
+  +getTyp(): TypOpravneni
+}
+
+class Zarizeni {
+  -zarizeniId: int
+  +nazev: String
+  +znacka: String
+  +ipAdresa: String
+  +umisteni: String
+  +tovarna: String
+  +driver: String
+  +stav: StavZarizeni
+  --
+  +aktualizovatStav()
+  +getStav(): StavZarizeni
+}
+
+class KonfiguraceZarizeni {
+  -konfiguraceId: int
+  +nazevKanalu: String
+  +nazevZarizeni: String
+  +driver: String
+  +ipAdresa: String
+  --
+  +synchronizovatSKepserverem()
+}
+
+' ===== VZTAHY =====
+
+User "1" -- "*" Role : má
+Role "1" -- "*" Opravneni : obsahuje
+
+Zarizeni "1" -- "1" KonfiguraceZarizeni : má
+
+@enduml

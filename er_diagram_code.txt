@@ -1,0 +1,67 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity users_ad {
+  + id : int [PK]
+  --
+  username : text
+  email : text
+  role : text
+  registry_date : timestamp
+}
+
+entity login {
+  + id : int [PK]
+  --
+  user_id : int [FK]
+  token_expiration : text
+  login_date : timestamp
+}
+
+entity robots {
+  + id : int [PK]
+  --
+  robot : text
+  brand : text
+  ip_address : text
+  socket : text
+  factory : text
+  location : text
+  driver : text
+  buttons : text[]
+  urls : text[]
+  pdf : text
+}
+
+entity device_edit {
+  + id : int [PK]
+  --
+  user_id : int [FK]
+  robot_id : int [FK]
+  channel_name : text
+  payload : jsonb
+  action : text
+  driver : text
+  device_edit_date : timestamp
+}
+
+entity embeddings {
+  + id : int [PK]
+  --
+  robot_id : int [FK]
+  channel : text
+  embedding : vector
+  ip_address : text
+  driver : text
+}
+
+' ===== RELACE =====
+
+users_ad ||--o{ login : logs
+users_ad ||--o{ device_edit : performs
+
+robots ||--o{ device_edit : edited
+robots ||--o{ embeddings : indexed_as
+
+@enduml
