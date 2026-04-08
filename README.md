@@ -1,2 +1,1 @@
-# PIS_ulohy
-Dokumentace úloh na předmět PIS
+#ČVUT FS v Praze
